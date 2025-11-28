@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"></head>
+<body class="container mt-5">
+    
+    <div class="d-flex justify-content-between align-items-center">
+        <h1>Plan: {{ plan.name }}</h1>
+        <a href="{% url 'exercise_create' plan.id %}" class="btn btn-primary">+ Dodaj ćwiczenie</a>
+    </div>
+    <hr />
+
+    <h3>Lista ćwiczeń:</h3>
+    <table class="table table-hover mt-3">
+        <thead>
+            <tr>
+                <th>Ćwiczenie</th>
+                <th>Serie</th>
+                <th>Powtórzenia</th>
+                <th>Akcje</th> </tr>
+        </thead>
+        <tbody>
+            {% for exercise in exercises %}
+            <tr>
+                <td>{{ exercise.exercise_type.name }}</td>
+                <td>{{ exercise.sets }}</td>
+                <td>{{ exercise.repetitions }}</td>
+                <td>
+                    <div class="d-flex gap-2">
+                        <a href="{% url 'exercise_edit' exercise.id %}" class="btn btn-sm btn-warning">Edytuj</a>
+                        
+                        <form action="{% url 'exercise_delete' exercise.id %}" method="post" onsubmit="return confirm('Usunąć?');">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-sm btn-danger">Usuń</button>
+                        </form>
+                    </div>
+                </td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="4">Brak ćwiczeń w tym planie.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <div class="mt-4">
+        <a href="{% url 'plan_list' %}" class="btn btn-secondary">Wróć do listy planów</a>
+    </div>
+
+</body>
+</html>
